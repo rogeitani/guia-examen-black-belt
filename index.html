@@ -1,0 +1,1057 @@
+import React, { useState } from 'react';
+import { 
+  BookOpen, 
+  FileQuestion, 
+  CheckCircle2, 
+  XCircle, 
+  Trophy, 
+  ChevronRight, 
+  PlayCircle,
+  BarChart3,
+  Search,
+  ShieldCheck,
+  TrendingUp,
+  RefreshCcw,
+  Zap
+} from 'lucide-react';
+
+const guideData = [
+  {
+    id: 'define',
+    title: 'Fase 1: Definir (Define)',
+    icon: <Search className="w-6 h-6 text-blue-600" />,
+    color: 'border-blue-500',
+    bg: 'bg-blue-50',
+    content: (
+      <div className="space-y-6 text-slate-700">
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Objetivo de la fase</h3>
+          <p className="leading-relaxed">El objetivo primordial de esta etapa es <strong>centrar y formalizar el proyecto</strong>, clarificando sus propósitos a la vista de la voz del cliente y del impacto en el negocio. Se busca definir el alcance ("scope"), comprender qué es crítico para la satisfacción del cliente o la reducción de costes, establecer los indicadores iniciales y asignar las responsabilidades necesarias para llevar el proyecto a buen puerto.</p>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Conceptos Teóricos Clave</h3>
+          <ul className="list-disc pl-5 space-y-2">
+            <li><strong>Importancia del proyecto:</strong> Todo proyecto Seis Sigma se justifica únicamente si ataca problemas importantes que impacten directamente en la satisfacción del cliente o en la reducción de los costes de la empresa.</li>
+            <li><strong>Roles:</strong> La fase debe ser liderada por el <strong>Black Belt (BB)</strong> o Green Belt (GB), pero requiere la aprobación y participación activa del <strong>Champion</strong> (miembro del equipo directivo que apadrina el proyecto).</li>
+            <li><strong>Estructura en 5 pasos:</strong> La etapa Definir se divide secuencialmente en:
+              <ol className="list-decimal pl-5 mt-2 space-y-1">
+                <li>D.1 Clarificar el propósito.</li>
+                <li>D.2 Mapa de procesos a alto nivel (SIPOC).</li>
+                <li>D.3 Voz del cliente (VOC) y Características Críticas de Calidad (CCC).</li>
+                <li>D.4 Impacto en el negocio (Business Case).</li>
+                <li>D.5 Formalización (Project Charter).</li>
+              </ol>
+            </li>
+            <li><strong>Equipo reducido:</strong> Se recomienda crear equipos de mejora multifuncionales, eficientes y limitados (habitualmente entre 4 y 6 personas).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Caja de Herramientas Completa (Teoría y Práctica)</h3>
+          
+          <div className="space-y-6">
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-bold text-lg text-blue-800 mb-2">1. Project Charter (Acta de Constitución del Proyecto)</h4>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Es la auténtica guía del líder y del resto del equipo a lo largo de todo el proyecto. Funciona como un contrato interno entre el Champion y el Black Belt. Es un documento "vivo" que se inicia en el paso D.1 con información preliminar y se completa en el paso D.5.</p>
+              <p className="font-semibold">Cómo se aplica paso a paso:</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Iniciar documentando el problema base y eligiendo el equipo.</li>
+                <li>Asignar un título al proyecto que contenga verbos de acción como <em>aumentar</em> o <em>reducir</em> (el documento advierte expresamente que <strong>nunca</strong> se debe usar la palabra ambigua "mejorar").</li>
+                <li>Añadir progresivamente la información descubierta en la fase: Clientes implicados, restricciones, etc.</li>
+                <li>Plasmar los objetivos con sus métricas, valor de partida y valor objetivo.</li>
+                <li>Obtener la firma o el acuerdo definitivo del Champion.</li>
+              </ol>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-bold text-lg text-blue-800 mb-2">2. Mapa SIPOC (Suppliers, Inputs, Process, Outputs, Clients)</h4>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Es un diagrama de flujo a alto nivel. Su virtud principal es concretar el ámbito y alcance del proyecto, clarificar los papeles de las partes e identificar a los clientes (internos o externos) a los que se deberá satisfacer.</p>
+              <p className="font-semibold">Cómo se aplica paso a paso:</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Listar los <strong>P</strong>roveedores (Suppliers).</li>
+                <li>Identificar las <strong>E</strong>ntradas (Inputs) como materias primas o información.</li>
+                <li>Trazar el <strong>P</strong>roceso, listando las actividades fundamentales <em>grosso modo</em> (desde el inicio hasta la entrega). <em>Nota: Bajo la 'P' no se deben listar departamentos como proveedores, todos los involucrados en estas actividades son parte integrante del proceso.</em></li>
+                <li>Señalar los <strong>R</strong>esultados (Outputs).</li>
+                <li>Identificar a los <strong>C</strong>lientes (Clients) que reciben esos resultados.</li>
+              </ol>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-bold text-lg text-blue-800 mb-2">3. Recolección de la Voz del Cliente (VOC)</h4>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Consiste en obtener información sobre las necesidades, expectativas y percepciones de los clientes. El manual advierte que <strong>no se debe suponer</strong> lo que el cliente quiere; hay que preguntárselo.</p>
+              <p className="font-semibold">Cómo se aplica paso a paso:</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Segmentar a los clientes si son de tipos muy variados.</li>
+                <li>Utilizar métodos proactivos mediante entrevistas personales o Focus Groups.</li>
+                <li>Hacer <em>preguntas abiertas</em> que animen a hablar (ej. "¿Qué consideras un problema en nuestro producto/servicio?", "¿Qué podemos hacer para mejorarlo?"). Evitar tajantemente las preguntas que se respondan con "sí" o "no".</li>
+              </ol>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-bold text-lg text-blue-800 mb-2">4. Diagrama de Afinidad (Focus Groups)</h4>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Es una alternativa al <em>brainstorming</em> estructurada para listar y ordenar ideas (necesidades de los clientes o posibles causas de un problema).</p>
+              <p className="font-semibold">Cómo se aplica paso a paso:</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Repartir un pequeño mazo de notas adherentes (10 o 12) a cada participante.</li>
+                <li>Pedir que anoten sus ideas con letra clara, ciñéndose a <strong>una idea por nota</strong>.</li>
+                <li>Pegar todas las notas en una pared.</li>
+                <li>Los participantes, hablando entre sí, mueven y agrupan las ideas por afinidad.</li>
+                <li>A medida que se perfilan grupos, se añade una nota de otro color con un título que represente ese conjunto de ideas.</li>
+              </ol>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-bold text-lg text-blue-800 mb-2">5. Diagrama de Árbol</h4>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Herramienta utilizada para traducir el lenguaje vago del cliente (ej. "Buen servicio") en Características Críticas de Calidad (CCC) concretas, controlables y medibles. Son las futuras variables "Y" del proyecto.</p>
+              <p className="font-semibold">Cómo se aplica paso a paso:</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Listar la Necesidad general del cliente en la raíz del árbol.</li>
+                <li>Identificar los "Impulsores" (paso intermedio opcional que categoriza la necesidad).</li>
+                <li>Desglosar los impulsores hasta obtener una <strong>CCC cuantificada</strong>. <em>(Por ejemplo: Necesidad: Buen servicio $\rightarrow$ Impulsor: Recién hecha $\rightarrow$ CCC: Temperatura $&gt;$ $80^\circ C$).</em></li>
+              </ol>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-bold text-lg text-blue-800 mb-2">6. Business Case (Impacto en el Negocio)</h4>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Es la estimación financiera de los beneficios del proyecto. Sirve para justificar la rentabilidad y asegurar el interés de la dirección.</p>
+              <p className="font-semibold">Cómo se aplica paso a paso:</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Estimar la reducción de costos o incremento de beneficios anuales. En esta etapa, una estimación aproximada donde son admisibles <strong>errores del 20%</strong> es suficiente.</li>
+                <li>Incluir únicamente beneficios tangibles que: se puedan vincular directamente al proyecto, queden reflejados en el balance y se puedan justificar.</li>
+                <li><strong>No inflar los números</strong> ni incluir beneficios intangibles dudosos (ej. moral de los empleados).</li>
+                <li>Buscar siempre que el departamento de finanzas valide estas estimaciones.</li>
+              </ol>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+              <h4 className="font-bold text-lg text-blue-800 mb-2">7. Diagrama de Gantt y Plan de Comunicación</h4>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Herramientas para la planificación temporal y la gestión del cambio. El Gantt temporaliza las etapas DMAIC, y el Plan de Comunicación busca evitar rumores y asegurar la colaboración.</p>
+              <p className="font-semibold">Cómo se aplica paso a paso:</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li>Crear un Gantt indicando fecha de inicio y final previstas para cada fase (Definir, Medir, Analizar, Mejorar, Controlar).</li>
+                <li>Diseñar un plan de comunicación que llegue tanto a los implicados directos como indirectos para facilitar la futura recolección de datos y pruebas piloto.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-blue-100 p-5 rounded-xl border border-blue-300">
+          <h3 className="text-xl font-bold text-blue-900 mb-3">Entregables de la Fase Definir</h3>
+          <p className="mb-3">Al cerrar la fase "Definir", se debe contar estrictamente con:</p>
+          <ol className="list-decimal pl-5 space-y-2 text-blue-900 font-medium">
+            <li><strong>Project Charter Formalizado:</strong> Documento completo validado por el Champion que incluye el propósito, alcance, equipo, estimación financiera, planificación y las "Y" del proyecto (las CCC y sus métricas).</li>
+            <li><strong>Mapa de Proceso SIPOC.</strong></li>
+            <li><strong>Check-list de la Etapa Definir:</strong> Una revisión con el Champion para asegurar que todos entienden y están de acuerdo con los límites y objetivos fijados antes de avanzar.</li>
+          </ol>
+        </section>
+      </div>
+    )
+  },
+  {
+    id: 'measure',
+    title: 'Fase 2: Medir (Measure)',
+    icon: <BarChart3 className="w-6 h-6 text-purple-600" />,
+    color: 'border-purple-500',
+    bg: 'bg-purple-50',
+    content: (
+      <div className="space-y-6 text-slate-700">
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Objetivo de la fase</h3>
+          <p className="leading-relaxed">El objetivo primordial de esta etapa es <strong>conocer el proceso y cuantificar la situación de partida</strong> de las Y's del proyecto. Esto permitirá, al acabar el proyecto, valorar las mejoras conseguidas comparando el valor inicial y el valor final. Además, se realiza una primera definición y valoración de las variables "X" (las que se cree que pueden afectar a las "Y"), asegurando que todas las decisiones se basan en datos fiables.</p>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Conceptos Teóricos Clave</h3>
+          <ul className="list-disc pl-5 space-y-2">
+            <li><strong>Gestión basada en datos:</strong> La etapa Medir abandona las suposiciones y opiniones para basar el diagnóstico exclusivamente en datos, aplicando el proceso inductivo del método científico (observación $\rightarrow$ datos $\rightarrow$ análisis $\rightarrow$ hipótesis).</li>
+            <li><strong>Proceso Inductivo:</strong> En esta fase se observa la realidad y se recogen datos para generar hipótesis sobre las posibles causas de los problemas (las relaciones entre las "X" y las "Y").</li>
+            <li><strong>Las 4 M's:</strong> El proceso se estructura estrictamente en 4 pasos secuenciales:
+              <ol className="list-decimal pl-5 mt-2 space-y-1">
+                <li>M.1 Diagramar el proceso y plantear preguntas.</li>
+                <li>M.2 Recogida y validación de datos.</li>
+                <li>M.3 Responder a las preguntas planteadas.</li>
+                <li>M.4 Cuantificar la situación de partida.</li>
+              </ol>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Caja de Herramientas Completa estructurada por pasos</h3>
+          
+          <div className="space-y-6">
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded">M.1: Diagramar el proceso y plantear preguntas</h4>
+            <p className="text-sm italic text-slate-600">Busca entender el funcionamiento actual del proceso para determinar dónde obtener datos e identificar posibles causas.</p>
+            
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <h5 className="font-bold text-lg text-purple-800 mb-2">1. Diagramas de Flujo del Proceso (Process Mapping)</h5>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Es una representación gráfica de las actividades del proceso. Sirve para entender el flujo, identificar puntos débiles, ver dónde se recogen datos y estimular preguntas.</p>
+              <ol className="list-decimal pl-5 space-y-1 text-sm">
+                <li>Determinar el nivel de detalle necesario (Nivel 1: SIPOC, Nivel 2: Interdepartamental, Nivel 3: Detalle de sección).</li>
+                <li>No usar diagramas teóricos (ej. manuales ISO); representar fielmente la <em>realidad</em> del proceso.</li>
+                <li>Reunir a los implicados y usar post-its para listar actividades.</li>
+                <li>Visitar el proceso físico ("Go to Gemba") con el diagrama para verificarlo.</li>
+              </ol>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <h5 className="font-bold text-lg text-purple-800 mb-2">2. Elaboración de la Lista de Preguntas</h5>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Formulación de preguntas precisas basadas en la observación del diagrama de flujo para guiar la recogida de datos y evitar recolectar información inútil.</p>
+              <ol className="list-decimal pl-5 space-y-1 text-sm">
+                <li>Plantear preguntas sobre las <strong>Y's</strong> (resultados) para definir su punto de partida.</li>
+                <li>Plantear preguntas sobre las <strong>X's</strong> (entradas/proceso) para obtener pistas sobre el origen del problema (quién, qué, dónde, cuándo).</li>
+                <li>Aclarar y reformular las preguntas de forma muy precisa (ej. cambiar "¿Por qué hay retrasos?" por "¿Se retrasan más los pedidos caros?").</li>
+              </ol>
+            </div>
+
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded mt-6">M.2: Recogida y validación de datos</h4>
+            
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <h5 className="font-bold text-lg text-purple-800 mb-2">1. Revisión de Datos Existentes / 2. Nuevos Datos</h5>
+              <p className="mb-2 text-sm">Consiste en aprovechar la información existente si es fiable, o planificar la obtención de datos nuevos determinando cómo, cuántos, dónde y quién los recogerá. Se debe asegurar la representatividad estadística.</p>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <h5 className="font-bold text-lg text-purple-800 mb-2">3. Definiciones Operativas</h5>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Es una descripción escrita, clara y precisa de <em>qué</em> se va a contar/medir y <em>cómo</em> se va a hacer, eliminando ambigüedades.</p>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <h5 className="font-bold text-lg text-purple-800 mb-2">4. Validación de Datos (Estudio R&R)</h5>
+              <p className="mb-2"><strong>Qué es y para qué sirve:</strong> Estudio formal para medir la variabilidad introducida por el propio sistema de medición.</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm">
+                <li><strong>Repetibilidad:</strong> Variabilidad cuando la <em>misma persona</em> mide la misma pieza varias veces con el mismo equipo.</li>
+                <li><strong>Reproducibilidad:</strong> Variabilidad cuando <em>diferentes personas</em> miden la misma pieza con el mismo equipo.</li>
+              </ul>
+            </div>
+
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded mt-6">M.3 y M.4: Responder y Cuantificar</h4>
+            
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <h5 className="font-bold text-lg text-purple-800 mb-2">M.3: Responder a las preguntas planteadas</h5>
+              <p className="text-sm">Uso de herramientas estadísticas básicas (diagramas de serie de tiempo, boxplots, histogramas, Pareto) para dar respuesta a las preguntas formuladas en M.1 usando los datos validados.</p>
+              
+              <h5 className="font-bold text-lg text-purple-800 mt-4 mb-2">M.4: Cuantificar la situación de partida</h5>
+              <p className="text-sm">Establecimiento formal del nivel inicial de funcionamiento del proceso. Si hay especificaciones, utilizar <strong>Estudios de Capacidad ($Cp, Cpk$)</strong>. Si no hay, usar medidas de tendencia central (media, $\mu$) y dispersión (varianza, $\sigma^2$).</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-purple-100 p-5 rounded-xl border border-purple-300">
+          <h3 className="text-xl font-bold text-purple-900 mb-3">Entregables de la Fase Medir</h3>
+          <ol className="list-decimal pl-5 space-y-2 text-purple-900 font-medium">
+            <li>Conocimiento documentado del proceso (Diagrama de Flujo validado).</li>
+            <li>Sistema de medida validado y estandarizado (Definiciones operativas claras).</li>
+            <li><strong>Cuantificación de la situación de partida</strong> de las variables clave del proyecto (las "Y").</li>
+            <li>Identificación preliminar de las características ("X") que parecen afectar a la "Y", listas para ser verificadas estadísticamente en la fase Analizar.</li>
+          </ol>
+        </section>
+      </div>
+    )
+  },
+  {
+    id: 'analyze',
+    title: 'Fase 3: Analizar (Analyze)',
+    icon: <Search className="w-6 h-6 text-red-600" />,
+    color: 'border-red-500',
+    bg: 'bg-red-50',
+    content: (
+      <div className="space-y-6 text-slate-700">
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Objetivo de la fase</h3>
+          <p className="leading-relaxed">El objetivo de esta etapa es utilizar todo lo aprendido hasta ahora, especialmente en la etapa Medir, para averiguar qué "X's" afectan y cómo afectan a las "Y's" de interés. Se trata de identificar las posibles causas, verificar (comprobar "científicamente") las pocas que afectan de forma crítica a la "Y" y cuantificar la medida en que la afectan. Finalmente, se revisa el Project Charter y se cuantifica la mejora que se puede obtener.</p>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Conceptos Teóricos Clave</h3>
+          <ul className="list-disc pl-5 space-y-2">
+            <li><strong>Proceso Deductivo:</strong> Aplicación del método científico. A partir de los modelos o conjeturas (hipótesis) generados inductivamente en la etapa Medir, se deducen consecuencias y se comprueba si son ciertas utilizando datos y estadística.</li>
+            <li><strong>Puerta de los Datos vs. Puerta del Proceso:</strong>
+              <ul className="list-disc pl-5 mt-1">
+                <li><em>Puerta de los Datos:</em> Para problemas de calidad (rechazos, mermas), variabilidad excesiva y diferencias de resultados.</li>
+                <li><em>Puerta del Proceso:</em> Para problemas de tiempo de ciclo, cuellos de botella, mejora del OEE y reducción de inventarios. Ataca la complejidad.</li>
+              </ul>
+            </li>
+            <li><strong>Estructura en 3 pasos:</strong> A.1 Generación de hipótesis, A.2 Verificación de las hipótesis, A.3 Revisar el Project Charter.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Caja de Herramientas Completa</h3>
+          
+          <div className="space-y-6">
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded">A.1: Generación de hipótesis</h4>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4 space-y-3">
+              <p><strong>1. Brainstorming y 2. Diagrama de Afinidad:</strong> Técnicas para generar y agrupar visualmente todas las posibles causas del problema basándose en las observaciones.</p>
+              <p><strong>3. Diagrama Causa-Efecto (Espina de Pez o Ishikawa):</strong> Agrupa las causas jerárquicamente en primarias (las 6 M: Mano de obra, Maquinaria, Materiales, Métodos, Medio ambiente, Mantenimiento), secundarias, etc.</p>
+              <p><strong>4. Los 5 Porqués:</strong> Estrategia para llegar a la causa raíz de un problema de manera ordenada, preguntando "¿por qué?" sucesivamente hasta llegar a la raíz subyacente y no a los síntomas superficiales.</p>
+            </div>
+
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded mt-6">A.2: Verificación de las hipótesis (El paso clave)</h4>
+            
+            <div className="ml-4 space-y-4">
+              <h5 className="font-bold text-lg text-red-800 border-b pb-1">Herramientas para la Puerta de los Datos</h5>
+              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <ul className="list-disc pl-5 space-y-3 text-sm">
+                  <li><strong>Estratificación y Diagramas Bivariantes:</strong> Dividir datos según su origen para aislar causas, y graficar relaciones entre dos variables.</li>
+                  <li><strong>Contraste de Hipótesis:</strong> Herramienta estadística rigurosa.
+                    <ul className="list-circle pl-5 mt-1 text-xs">
+                      <li>Plantear Hipótesis Nula ($H_0$, no hay efecto/diferencia) y Alternativa ($H_1$, hay efecto).</li>
+                      <li>Calcular estadístico y obtener el <strong>p-valor</strong>.</li>
+                      <li>Si $p &lt; 0.05$, se rechaza $H_0$ (se confirma nuestra sospecha).</li>
+                      <li>Tests: T-Student (medias), ANOVA (varias medias), Chi-Cuadrado (proporciones).</li>
+                    </ul>
+                  </li>
+                  <li><strong>Diseño de Experimentos (DOE):</strong> Variar deliberadamente las variables controlables ("Factores") y medir la respuesta ("Y"). Diseños Factoriales Completos ($2^k$) y Fraccionales ($2^&#123;k-p&#125;$), que asumen que interacciones superiores son despreciables para hacer menos pruebas (creando alias).</li>
+                </ul>
+              </div>
+
+              <h5 className="font-bold text-lg text-red-800 border-b pb-1">Herramientas para la Puerta del Proceso (Lean)</h5>
+              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <ul className="list-disc pl-5 space-y-3 text-sm">
+                  <li><strong>Análisis del Valor Añadido:</strong>
+                    <ul className="list-circle pl-5 mt-1 text-xs">
+                      <li><strong>VA:</strong> El cliente pagaría por ella.</li>
+                      <li><strong>VE:</strong> Imprescindible para operar (legal, normas).</li>
+                      <li><strong>NVA:</strong> Desperdicio total, no añade valor.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Análisis de tiempos e Identificación de Cuellos de Botella:</strong> Calcular eficiencia ($Tiempo Productivo / Lead Time$). Encontrar el paso que limita el rendimiento general (Throughput).</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded mt-6">A.3: Revisar el Project Charter</h4>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <p className="text-sm">Reenfocar el alcance y realizar una nueva estimación financiera detallada y rigurosa basada en las causas confirmadas, avalada por finanzas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-red-100 p-5 rounded-xl border border-red-300">
+          <h3 className="text-xl font-bold text-red-900 mb-3">Entregables de la Fase Analizar</h3>
+          <ol className="list-decimal pl-5 space-y-2 text-red-900 font-medium">
+            <li>La parte del problema en la que el equipo se va a concentrar (alcance redefinido).</li>
+            <li>Las <strong>causas reales</strong> del problema, verificadas estadísticamente con datos.</li>
+            <li>Qué variables controlables ("X") afectan a las "Y" y cómo lo hacen.</li>
+            <li>El nivel de confianza (estadística) de los resultados obtenidos (p-valores).</li>
+            <li>Beneficios actualizados y Check-list validado con el Champion.</li>
+          </ol>
+        </section>
+      </div>
+    )
+  },
+  {
+    id: 'improve',
+    title: 'Fase 4: Mejorar (Improve)',
+    icon: <TrendingUp className="w-6 h-6 text-green-600" />,
+    color: 'border-green-500',
+    bg: 'bg-green-50',
+    content: (
+      <div className="space-y-6 text-slate-700">
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Objetivo de la fase</h3>
+          <p className="leading-relaxed">El objetivo de esta etapa es utilizar el diagnóstico y el conocimiento adquirido en la etapa Analizar (las causas verificadas) para identificar, seleccionar e implementar soluciones (mejoras) que permitan alcanzar los objetivos del proyecto. Se trata de poner en práctica los cambios necesarios en el proceso para corregir la causa raíz.</p>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Conceptos Teóricos Clave</h3>
+          <ul className="list-disc pl-5 space-y-2">
+            <li><strong>Gestión del Cambio:</strong> La implementación altera rutinas y genera resistencia. La gestión proactiva es crucial (el cambio es tanto técnico como social).</li>
+            <li><strong>Implicación del Champion:</strong> Su rol es vital para aprobar las mejoras, autorizar recursos y derribar barreras organizacionales.</li>
+            <li><strong>Estructura en 4 pasos:</strong> I.1 Generar mejoras, I.2 Seleccionar, I.3 Evaluar Riesgos, I.4 Implementar.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Caja de Herramientas Completa (Core y Lean)</h3>
+          
+          <div className="space-y-6">
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded">Pasos I.1 a I.4</h4>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4 space-y-4 text-sm">
+              <p><strong>I.1 Generar:</strong> Brainstorming de pizarra para generar una larga lista de posibles soluciones.</p>
+              <p><strong>I.2 Seleccionar:</strong> Uso de la <strong>Matriz Esfuerzo-Impacto</strong> (para priorizar victorias rápidas) o Matrices de Valoración ponderadas.</p>
+              <p><strong>I.3 Evaluar Riesgos:</strong> 
+                <br/>- <strong>Prueba Piloto:</strong> Implementación a pequeña escala para confirmar eficacia y detectar resistencia.
+                <br/>- <strong>AMFE (Análisis Modal de Fallos y Efectos):</strong> Prever riesgos calculando el <strong>NPR</strong> ($NPR = Gravedad \times Ocurrencia \times Detección$). NPR altos o gravedades de 9-10 exigen acciones preventivas urgentes.
+              </p>
+              <p><strong>I.4 Implementar:</strong> Diseño de un Plan de Implementación formal y uso de "Force Field Analysis" (análisis de fuerzas a favor y en contra) para gestionar la resistencia al cambio.</p>
+            </div>
+
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded mt-6">Tipologías de Mejoras y Herramientas Lean</h4>
+            <div className="ml-4 space-y-4">
+              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <ul className="list-disc pl-5 space-y-3 text-sm">
+                  <li><strong>Poka-Yoke:</strong> Sistemas a prueba de errores. Mecanismos físicos o procedimentales que impiden cometer el error (ej. clavijas asimétricas).</li>
+                  <li><strong>TPM (Mantenimiento Productivo Total):</strong> Mejorar la disponibilidad y el OEE involucrando a los operarios en mantenimiento preventivo autónomo de primer nivel.</li>
+                  <li><strong>Control del WIP para reducir Lead Time:</strong> Basado en la Ley de Little ($Lead Time = WIP / Throughput$). Se fuerza la reducción del inventario (WIP) para destapar problemas ocultos en el flujo ("bajar el nivel del agua para ver las rocas").</li>
+                  <li><strong>SMED (Single Minute Exchange of Die):</strong> Técnica para cambios rápidos de utillaje. Consiste en analizar grabaciones y transformar <em>Actividades Internas</em> (máquina parada) en <em>Actividades Externas</em> (preparadas con máquina en marcha).</li>
+                  <li><strong>Quick Wins:</strong> Mejoras obvias, de bajo coste y bajo riesgo implementables en $&lt; 3$ semanas sin pedir grandes autorizaciones.</li>
+                  <li><strong>Las 5 S's:</strong> Metodología de orden y limpieza (Seiri, Seiton, Seiso, Seiketsu, Shitsuke).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-green-100 p-5 rounded-xl border border-green-300">
+          <h3 className="text-xl font-bold text-green-900 mb-3">Entregables de la Fase Mejorar</h3>
+          <ol className="list-decimal pl-5 space-y-2 text-green-900 font-medium">
+            <li>Resultados documentados y lecciones de la prueba piloto.</li>
+            <li>Soluciones definitivas aprobadas formalmente por el Champion.</li>
+            <li><strong>Plan de Implementación</strong> formal (recursos, responsables, fechas).</li>
+            <li>Identificación y plan de gestión de riesgos (AMFE documentado y actualizado) y de resistencia.</li>
+          </ol>
+        </section>
+      </div>
+    )
+  },
+  {
+    id: 'control',
+    title: 'Fase 5: Controlar (Control)',
+    icon: <ShieldCheck className="w-6 h-6 text-orange-600" />,
+    color: 'border-orange-500',
+    bg: 'bg-orange-50',
+    content: (
+      <div className="space-y-6 text-slate-700">
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Objetivo de la fase</h3>
+          <p className="leading-relaxed">El objetivo de esta etapa es <strong>asegurar que las mejoras se consolidan</strong> y que los cambios se mantienen a lo largo del tiempo. Se trata de convertir la nueva forma de actuar en lo habitual, establecer monitorización (SPC) para detectar si el proceso sale de control, valorar los beneficios financieros finales de forma demostrable, y dar por cerrado el proyecto oficialmente.</p>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Conceptos Teóricos Clave</h3>
+          <ul className="list-disc pl-5 space-y-2">
+            <li><strong>Mantenimiento de los Logros:</strong> Evitar la reversibilidad hacia los viejos hábitos.</li>
+            <li><strong>Cierre Oficial:</strong> Los proyectos DMAIC no son eternos. Deben cerrarse formalmente y transferirse al "dueño del proceso" (Process Owner).</li>
+            <li><strong>Estructura en 4 pasos:</strong> C.1 Estandarizar, C.2 Sistema de Monitorización, C.3 Valorar, C.4 Cerrar.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="text-xl font-bold text-slate-800 mb-3 border-b pb-2">Caja de Herramientas Completa</h3>
+          
+          <div className="space-y-6">
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded">C.1: Estandarizar</h4>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4">
+              <p className="text-sm">Documentación rigurosa del proceso (Manual de Procedimientos ISO, Hojas de Ruta) para que sea la única forma conocida de operar.</p>
+            </div>
+
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded mt-6">C.2: Diseñar el sistema de monitorización</h4>
+            <div className="ml-4 space-y-4">
+              <p className="text-sm">Uso de Auditorías de Proceso periódicas y Cuadros de Mando.</p>
+              
+              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <h5 className="font-bold text-lg text-orange-800 mb-2">Control Estadístico de Procesos (SPC)</h5>
+                <p className="text-sm mb-3">Herramienta clave. Distingue variabilidad aleatoria intrínseca de "causas asignables" reales, situando límites típicamente a $\pm 3$ desviaciones típicas ($\mu \pm 3\sigma$). Evita el sobreajuste.</p>
+                <ul className="list-disc pl-5 space-y-2 text-sm">
+                  <li><strong>Gráficos para Variables Continuas:</strong>
+                    <ul className="list-circle pl-5 mt-1">
+                      <li><strong>$\bar&#123;X&#125; - R$ (Medias-Rangos):</strong> Muestras agrupadas (ej. $n=4$). Controla centrado ($\bar&#123;X&#125;$) y dispersión ($R$).</li>
+                      <li><strong>I-MR (Individuales-Rango Móvil):</strong> Muestras unitarias (ej. temperatura continua).</li>
+                    </ul>
+                  </li>
+                  <li><strong>Gráficos para Atributos Discretos:</strong>
+                    <ul className="list-circle pl-5 mt-1">
+                      <li><strong>Binomial (Defectuosos - Pasa/No Pasa):</strong> Gráfico <strong>P</strong> (tamaño de muestra variable) y Gráfico <strong>NP</strong> (tamaño de muestra $n$ estrictamente constante).</li>
+                      <li><strong>Poisson (Defectos por unidad):</strong> Gráfico <strong>C</strong> (área/base inspección constante, ej. $1 m^2$) y Gráfico <strong>U</strong> (base de inspección variable, normalizado).</li>
+                    </ul>
+                  </li>
+                  <li><strong>Señales de alarma ("Fuera de control"):</strong> 1 punto fuera de límites $\pm 3\sigma$, 9 puntos consecutivos del mismo lado de la media, o tendencias claras.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 className="text-xl font-bold text-slate-700 bg-slate-100 p-2 rounded mt-6">C.3 y C.4: Valorar y Cerrar</h4>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 ml-4 space-y-3">
+              <p className="text-sm"><strong>Valoración Financiera:</strong> Mandatorio validarla con Finanzas. No inflar cifras. Considerar el coste de implementación restado al beneficio anual.</p>
+              <p className="text-sm"><strong>Cierre y Storytelling (A3):</strong> Traspaso documentado y formal del proceso a su propietario diario, reportando ahorros logrados y "lecciones aprendidas" para replicar el éxito.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-orange-100 p-5 rounded-xl border border-orange-300">
+          <h3 className="text-xl font-bold text-orange-900 mb-3">Entregables de la Fase Controlar</h3>
+          <ol className="list-decimal pl-5 space-y-2 text-orange-900 font-medium">
+            <li>Un sistema de monitorización estadístico (SPC) activo y comprendido.</li>
+            <li>Tener súper claro qué vamos a medir y quién vigilará que todo siga bien. ¡El dueño del proceso (Process Owner) es quien tiene que tomar las riendas y hacerse cargo!</li>
+            <li>Beneficios tangibles (financieros y no financieros) calculados, demostrados estadísticamente y avalados.</li>
+            <li>Un informe final de cierre y <em>Check-list</em> superado con el Champion.</li>
+          </ol>
+        </section>
+      </div>
+    )
+  }
+];
+
+const quizQuestions = [
+  // FÁCIL (1-5)
+  {
+    id: 1,
+    level: 'Fácil',
+    text: '¿Qué significan las siglas DMAIC?',
+    options: [
+      'Documentar, Medir, Actuar, Integrar, Controlar',
+      'Definir, Medir, Analizar, Mejorar, Controlar',
+      'Definir, Modelar, Ajustar, Innovar, Cuantificar',
+      'Diagnóstico, Métricas, Análisis, Impacto, Corrección'
+    ],
+    correctIndex: 1,
+    explanation: 'DMAIC son las siglas en inglés y español para: Define, Measure, Analyze, Improve, Control.'
+  },
+  {
+    id: 2,
+    level: 'Fácil',
+    text: '¿Qué rol asume el "Champion" en un proyecto Lean Six Sigma?',
+    options: [
+      'El experto estadístico',
+      'El operador de la máquina',
+      'El directivo que apadrina el proyecto',
+      'El cliente final'
+    ],
+    correctIndex: 2,
+    explanation: 'El Champion es un miembro del equipo directivo que apadrina, facilita recursos y derriba barreras organizacionales.'
+  },
+  {
+    id: 3,
+    level: 'Fácil',
+    text: 'En la fórmula fundamental Y = f(x), ¿qué representa la "Y"?',
+    options: [
+      'Las variables de entrada',
+      'El desperdicio (Waste)',
+      'La Característica Crítica de Calidad (el resultado)',
+      'El tiempo de ciclo'
+    ],
+    correctIndex: 2,
+    explanation: 'La "Y" representa el resultado, el efecto o la necesidad del cliente, mientras que las "X" son las causas o entradas.'
+  },
+  {
+    id: 4,
+    level: 'Fácil',
+    text: '¿Qué verbo PROHÍBE explícitamente usar el manual al redactar un Project Charter?',
+    options: [
+      'Reducir',
+      'Mejorar',
+      'Aumentar',
+      'Eliminar'
+    ],
+    correctIndex: 1,
+    explanation: 'Nunca se debe usar la palabra ambigua "mejorar". Se deben usar verbos de acción y cuantificables como "reducir", "aumentar" o "eliminar".'
+  },
+  {
+    id: 5,
+    level: 'Fácil',
+    text: '¿Qué herramienta traduce necesidades vagas ("Buen servicio") en parámetros medibles ("Entrega en < 24h")?',
+    options: [
+      'Mapa SIPOC',
+      'Diagrama de Árbol',
+      'Project Charter',
+      'Diagrama de Ishikawa'
+    ],
+    correctIndex: 1,
+    explanation: 'El Diagrama de Árbol desglosa necesidades abstractas en impulsores, y estos en Características Críticas de Calidad (CCC) medibles.'
+  },
+  // MEDIO (6-10)
+  {
+    id: 6,
+    level: 'Medio',
+    text: '¿En qué fase se realiza el cálculo inicial de la capacidad del proceso (Cp/Cpk)?',
+    options: [
+      'Definir',
+      'Medir',
+      'Analizar',
+      'Controlar'
+    ],
+    correctIndex: 1,
+    explanation: 'En la etapa Medir (M.4) se cuantifica la situación de partida, calculando la capacidad si hay especificaciones dadas.'
+  },
+  {
+    id: 7,
+    level: 'Medio',
+    text: '¿Para qué sirve exactamente un diagrama SIPOC?',
+    options: [
+      'Para hacer un análisis estadístico avanzado',
+      'Para identificar la causa raíz de un problema',
+      'Para concretar el ámbito/alcance a alto nivel y ver actores clave',
+      'Para estandarizar el nuevo proceso'
+    ],
+    correctIndex: 2,
+    explanation: 'SIPOC es un mapa de Nivel 1 que define fronteras, proveedores, inputs, pasos generales, outputs y clientes.'
+  },
+  {
+    id: 8,
+    level: 'Medio',
+    text: '¿Qué evalúa la "Reproducibilidad" en un estudio R&R?',
+    options: [
+      'La variabilidad de la misma persona midiendo lo mismo',
+      'La variabilidad de la pieza de producción',
+      'La variabilidad cuando diferentes personas miden la misma pieza',
+      'El sesgo de calibración de la máquina'
+    ],
+    correctIndex: 2,
+    explanation: 'Repetibilidad = mismo operador. Reproducibilidad = diferentes operadores usando el mismo equipo.'
+  },
+  {
+    id: 9,
+    level: 'Medio',
+    text: '¿Cómo se categorizan las tareas desde la perspectiva del Análisis de Valor Añadido?',
+    options: [
+      'Rápido, Lento, Detenido',
+      'Manual, Automático, Híbrido',
+      'VA (Value Adding), VE (Value Enabling), NVA (Non Value Adding)',
+      'Primario, Secundario, Terciario'
+    ],
+    correctIndex: 2,
+    explanation: 'Se clasifican en las que el cliente pagaría por ellas (VA), las imprescindibles legales/gestión (VE), y desperdicio (NVA).'
+  },
+  {
+    id: 10,
+    level: 'Medio',
+    text: '¿Qué es una mejora "Quick Win"?',
+    options: [
+      'Una solución que requiere un Diseño de Experimentos complejo',
+      'Una solución evidente, de bajo costo y bajo riesgo implementable en < 3 semanas',
+      'Un proyecto completo DMAIC que se hace rápido',
+      'La sustitución completa de maquinaria pesada'
+    ],
+    correctIndex: 1,
+    explanation: 'Los Quick Wins son mejoras obvias que se implementan rápidamente para ganar tracción e inercia positiva en el proyecto.'
+  },
+  // DIFÍCIL (11-15)
+  {
+    id: 11,
+    level: 'Difícil',
+    text: 'En Contraste de Hipótesis, si obtenemos un p-valor de 0.01 (asumiendo alfa=0.05), ¿qué conclusión tomamos?',
+    options: [
+      'Aceptamos la Hipótesis Nula (H0)',
+      'Rechazamos la Hipótesis Alternativa (H1)',
+      'Rechazamos la Hipótesis Nula (H0); hay significancia estadística',
+      'El test es inválido, hay que repetir el experimento'
+    ],
+    correctIndex: 2,
+    explanation: 'Si p < 0.05 (riesgo de equivocarnos al rechazar H0 es mínimo), rechazamos H0 y confirmamos nuestra sospecha (H1).'
+  },
+  {
+    id: 12,
+    level: 'Difícil',
+    text: '¿Cómo se calcula el NPR (Número de Prioridad de Riesgo) en un AMFE?',
+    options: [
+      'Gravedad + Ocurrencia + Detección',
+      'Gravedad x Ocurrencia x Detección',
+      'Costo x Probabilidad x Tiempo',
+      'Impacto x Esfuerzo'
+    ],
+    correctIndex: 1,
+    explanation: 'NPR = G (Gravedad) * O (Ocurrencia) * D (Detección). Los valores más altos o gravedades de 9-10 requieren planes de acción inmediatos.'
+  },
+  {
+    id: 13,
+    level: 'Difícil',
+    text: '¿Qué diferencia clave hay entre un Gráfico de Control P y un NP?',
+    options: [
+      'P mide variables continuas y NP mide atributos',
+      'P mide defectos por área y NP defectos totales',
+      'P mide proporción y NP mide número total de defectuosas exigiendo tamaño de muestra constante',
+      'NP se usa para promedios poblacionales y P para desviaciones'
+    ],
+    correctIndex: 2,
+    explanation: 'Ambos usan Binomial (Pasa/No pasa), pero NP requiere que siempre evalúes exactamente la misma cantidad de piezas (n constante).'
+  },
+  {
+    id: 14,
+    level: 'Difícil',
+    text: 'En Metodología Lean (Fase Mejorar), ¿qué técnica busca reducir drásticamente el tiempo de cambio de producto?',
+    options: [
+      '5S',
+      'TPM',
+      'Poka-Yoke',
+      'SMED'
+    ],
+    correctIndex: 3,
+    explanation: 'SMED (Single Minute Exchange of Die) analiza grabaciones para convertir actividades de máquina parada (internas) a en marcha (externas).'
+  },
+  {
+    id: 15,
+    level: 'Difícil',
+    text: 'Según el manual, ¿cuándo se utiliza la "Puerta del Proceso" en lugar de la "Puerta de los Datos" en la Fase Analizar?',
+    options: [
+      'Para problemas de alta variabilidad y rechazos',
+      'Para problemas dimensionales o químicos',
+      'Para problemas de tiempo de ciclo, cuellos de botella y exceso de inventario',
+      'Para estudios de R&R'
+    ],
+    correctIndex: 2,
+    explanation: 'La Puerta de los Datos ataca defectos de calidad. La Puerta del Proceso ataca la complejidad y los desperdicios temporales.'
+  },
+  // LEGENDARIO (16-20)
+  {
+    id: 16,
+    level: 'Legendario',
+    text: 'En Diseño de Experimentos (DOE), ¿cuál es la consecuencia directa de utilizar un Diseño Factorial Fraccional (2^(k-p))?',
+    options: [
+      'Se elimina el error experimental',
+      'Aparece la confusión de efectos (Alias) asumiendo que interacciones superiores son despreciables',
+      'La capacidad de detectar efectos principales disminuye al 50%',
+      'Se asume que los factores incontrolables o "de ruido" desaparecen'
+    ],
+    correctIndex: 1,
+    explanation: 'Al hacer menos experimentos de los posibles, los efectos principales se "confunden" matemáticamente con interacciones de orden superior.'
+  },
+  {
+    id: 17,
+    level: 'Legendario',
+    text: '¿Cuándo es matemáticamente obligatorio el uso de Gráficos de Control U en lugar de Gráficos C?',
+    options: [
+      'Cuando evaluamos "defectuosos" completos (Binomial) en lugar de "defectos" (Poisson)',
+      'Cuando el tamaño de la muestra o base de inspección (ej. horas de trabajo a la semana) varía de una medición a otra',
+      'Cuando agrupamos las observaciones en subgrupos de tamaño n=5',
+      'Cuando la variable a medir es el tiempo en minutos'
+    ],
+    correctIndex: 1,
+    explanation: 'Ambos usan Poisson, pero C requiere unidad de medida estricta constante (ej. 1 metro cuadrado). U normaliza por la base cuando el tamaño de inspección varía.'
+  },
+  {
+    id: 18,
+    level: 'Legendario',
+    text: 'Según el ciclo de control del WIP, si Lead Time = WIP / Throughput, al forzar una reducción del WIP, ¿qué evento clave se busca provocar?',
+    options: [
+      'Incrementar la moral del personal logístico',
+      'Que el Throughput caiga a cero inmediatamente',
+      'Descubrir "rocas" (problemas subyacentes e ineficiencias del proceso) que el exceso de inventario estaba ocultando',
+      'Reducir las características críticas de calidad (CCC)'
+    ],
+    correctIndex: 2,
+    explanation: 'Al bajar el nivel de agua (inventario WIP), aparecen las "rocas" (cuellos de botella reales, paros por calidad). Obliga a reparar la causa raíz.'
+  },
+  {
+    id: 19,
+    level: 'Legendario',
+    text: 'En el Gráfico de Control Estadístico de Procesos (SPC), ¿cuál de los siguientes patrones es una señal formal de "fuera de control"?',
+    options: [
+      '3 puntos consecutivos fluctuando arriba y abajo de la media',
+      '9 puntos consecutivos situados al mismo lado de la línea central',
+      '1 punto situado a 1.5 desviaciones típicas (Sigma)',
+      'Un rango R cercano a cero'
+    ],
+    correctIndex: 1,
+    explanation: 'Aparte de exceder los Límites de Control (±3 Sigma), 9 puntos seguidos de un lado indica un desplazamiento real de la media del proceso (causa asignable).'
+  },
+  {
+    id: 20,
+    level: 'Legendario',
+    text: '¿Cuál es la diferencia sutil y crítica entre un "Impulsor" y una "CCC" en el Diagrama de Árbol?',
+    options: [
+      'El Impulsor es técnico, la CCC es financiera',
+      'El Impulsor es un paso intermedio que categoriza, la CCC es el parámetro técnico, controlable y estrictamente cuantificado',
+      'El Impulsor lo define el Black Belt, la CCC el Champion',
+      'No hay diferencia, son sinónimos estadísticos'
+    ],
+    correctIndex: 1,
+    explanation: 'Necesidad (Buen café) -> Impulsor (Categoría: Muy caliente) -> CCC (Parámetro: Temperatura entre 80-85ºC).'
+  }
+];
+
+const levelColors = {
+  'Fácil': 'bg-green-100 text-green-800 border-green-300',
+  'Medio': 'bg-blue-100 text-blue-800 border-blue-300',
+  'Difícil': 'bg-orange-100 text-orange-800 border-orange-300',
+  'Legendario': 'bg-purple-100 text-purple-800 border-purple-300',
+};
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('guide'); // 'guide' | 'quiz'
+  
+  // Quiz State
+  const [quizStatus, setQuizStatus] = useState('start'); // 'start' | 'playing' | 'results'
+  const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
+  const [score, setScore] = useState({ Fácil: 0, Medio: 0, Difícil: 0, Legendario: 0 });
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [showExplanation, setShowExplanation] = useState(false);
+
+  const handleStartQuiz = () => {
+    setQuizStatus('playing');
+    setCurrentQuestionIdx(0);
+    setScore({ Fácil: 0, Medio: 0, Difícil: 0, Legendario: 0 });
+    setSelectedOption(null);
+    setShowExplanation(false);
+  };
+
+  const handleAnswerClick = (index) => {
+    if (showExplanation) return; // Prevent clicking after answered
+    setSelectedOption(index);
+    setShowExplanation(true);
+    
+    const currentQ = quizQuestions[currentQuestionIdx];
+    if (index === currentQ.correctIndex) {
+      setScore(prev => ({ ...prev, [currentQ.level]: prev[currentQ.level] + 1 }));
+    }
+  };
+
+  const handleNextQuestion = () => {
+    if (currentQuestionIdx < quizQuestions.length - 1) {
+      setCurrentQuestionIdx(prev => prev + 1);
+      setSelectedOption(null);
+      setShowExplanation(false);
+    } else {
+      setQuizStatus('results');
+    }
+  };
+
+  const renderGuide = () => (
+    <div className="max-w-5xl mx-auto space-y-12 pb-16 animate-fade-in">
+      <div className="text-center space-y-4 mb-14">
+        <h1 className="text-5xl font-extrabold text-slate-800 tracking-tight">Guía Maestra Lean Six Sigma</h1>
+        <p className="text-xl text-slate-600 max-w-2xl mx-auto">Manual definitivo y exhaustivo de consulta para la Metodología DMAIC. Todo el contenido teórico, fórmulas y entregables a tu alcance.</p>
+      </div>
+
+      {guideData.map((section) => (
+        <div key={section.id} className={`bg-white rounded-2xl shadow-md border-t-8 ${section.color} p-8 lg:p-12 transition-all hover:shadow-lg`}>
+          <div className="flex items-center space-x-5 mb-8 border-b pb-4 border-slate-100">
+            <div className={`p-4 rounded-full ${section.bg} shadow-sm`}>
+              {section.icon}
+            </div>
+            <h2 className="text-4xl font-extrabold text-slate-800 tracking-tight">{section.title}</h2>
+          </div>
+          <div className="text-slate-800 leading-relaxed text-base">
+            {section.content}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
+  const renderQuizResults = () => {
+    const totalScore = score.Fácil + score.Medio + score.Difícil + score.Legendario;
+    const isSuccess = totalScore >= 14;
+
+    return (
+      <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-8 text-center animate-fade-in">
+        <div className="flex justify-center mb-6">
+          {isSuccess ? (
+            <Trophy className="w-24 h-24 text-yellow-500 drop-shadow-md" />
+          ) : (
+            <RefreshCcw className="w-24 h-24 text-slate-400" />
+          )}
+        </div>
+        <h2 className="text-3xl font-bold text-slate-800 mb-2">
+          {isSuccess ? '¡Maestría Demostrada!' : 'Buen intento, toca repasar'}
+        </h2>
+        <p className="text-xl text-slate-600 mb-8">Has acertado {totalScore} de 20 preguntas.</p>
+
+        <div className="grid grid-cols-2 gap-4 mb-8">
+          <div className="p-4 rounded-xl bg-green-50 border border-green-200">
+            <p className="text-sm font-semibold text-green-700 uppercase">Fácil</p>
+            <p className="text-2xl font-bold text-green-900">{score.Fácil} / 5</p>
+          </div>
+          <div className="p-4 rounded-xl bg-blue-50 border border-blue-200">
+            <p className="text-sm font-semibold text-blue-700 uppercase">Medio</p>
+            <p className="text-2xl font-bold text-blue-900">{score.Medio} / 5</p>
+          </div>
+          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200">
+            <p className="text-sm font-semibold text-orange-700 uppercase">Difícil</p>
+            <p className="text-2xl font-bold text-orange-900">{score.Difícil} / 5</p>
+          </div>
+          <div className="p-4 rounded-xl bg-purple-50 border border-purple-200">
+            <p className="text-sm font-semibold text-purple-700 uppercase">Legendario</p>
+            <p className="text-2xl font-bold text-purple-900">{score.Legendario} / 5</p>
+          </div>
+        </div>
+
+        <button 
+          onClick={handleStartQuiz}
+          className="px-8 py-3 bg-indigo-600 text-white font-bold rounded-full hover:bg-indigo-700 transition-colors shadow-md flex items-center justify-center mx-auto space-x-2"
+        >
+          <RefreshCcw className="w-5 h-5" />
+          <span>Volver a Intentar</span>
+        </button>
+      </div>
+    );
+  };
+
+  const renderQuizPlaying = () => {
+    const q = quizQuestions[currentQuestionIdx];
+    const isLast = currentQuestionIdx === quizQuestions.length - 1;
+
+    return (
+      <div className="max-w-3xl mx-auto animate-fade-in">
+        {/* Header Question */}
+        <div className="mb-8 flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+          <div className="flex items-center space-x-3">
+            <span className="font-bold text-slate-500">Pregunta {currentQuestionIdx + 1} de {quizQuestions.length}</span>
+            <span className={`px-3 py-1 text-xs font-bold rounded-full border ${levelColors[q.level]}`}>
+              Nivel {q.level}
+            </span>
+          </div>
+          <div className="w-1/3 bg-slate-100 rounded-full h-3 border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-600 h-full transition-all duration-300" style={{ width: `${((currentQuestionIdx + 1) / quizQuestions.length) * 100}%` }}></div>
+          </div>
+        </div>
+
+        {/* Question Card */}
+        <div className="bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
+          <h3 className="text-2xl font-bold text-slate-800 mb-8 leading-snug">{q.text}</h3>
+          
+          <div className="space-y-4">
+            {q.options.map((opt, idx) => {
+              let btnClass = "w-full text-left p-4 rounded-xl border-2 transition-all font-medium text-lg ";
+              let icon = null;
+
+              if (!showExplanation) {
+                btnClass += "border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-700 cursor-pointer hover:shadow-sm";
+              } else {
+                if (idx === q.correctIndex) {
+                  btnClass += "border-green-500 bg-green-50 text-green-800 shadow-sm";
+                  icon = <CheckCircle2 className="w-6 h-6 text-green-600 shrink-0 ml-3" />;
+                } else if (idx === selectedOption) {
+                  btnClass += "border-red-500 bg-red-50 text-red-800";
+                  icon = <XCircle className="w-6 h-6 text-red-500 shrink-0 ml-3" />;
+                } else {
+                  btnClass += "border-slate-200 bg-slate-50 text-slate-400 opacity-50 cursor-not-allowed";
+                }
+              }
+
+              return (
+                <button 
+                  key={idx}
+                  onClick={() => handleAnswerClick(idx)}
+                  className={`${btnClass} flex items-center justify-between`}
+                  disabled={showExplanation}
+                >
+                  <span className="leading-snug">{opt}</span>
+                  {icon}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Explanation Box */}
+          {showExplanation && (
+            <div className="mt-8 p-6 bg-indigo-50 border border-indigo-100 rounded-2xl animate-fade-in flex space-x-4 items-start shadow-inner">
+              <Zap className="w-8 h-8 text-indigo-500 shrink-0" />
+              <div>
+                <h4 className="font-extrabold text-indigo-900 mb-2 text-lg">Análisis de la respuesta</h4>
+                <p className="text-indigo-800 leading-relaxed">{q.explanation}</p>
+              </div>
+            </div>
+          )}
+
+          {/* Next Button */}
+          {showExplanation && (
+            <div className="mt-8 flex justify-end">
+              <button 
+                onClick={handleNextQuestion}
+                className="px-8 py-4 bg-slate-800 text-white font-bold rounded-xl hover:bg-slate-900 transition-all hover:shadow-lg flex items-center space-x-2"
+              >
+                <span>{isLast ? 'Ver Resultados Finales' : 'Siguiente Pregunta'}</span>
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const renderQuizStart = () => (
+    <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg p-10 text-center space-y-6 border border-slate-100">
+      <div className="w-24 h-24 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+        <FileQuestion className="w-12 h-12 text-indigo-600" />
+      </div>
+      <h2 className="text-4xl font-extrabold text-slate-800 tracking-tight">El Desafío Lean Six Sigma</h2>
+      <p className="text-lg text-slate-600 leading-relaxed pb-6 border-b border-slate-100">
+        Ponte a prueba con 20 preguntas rigurosas diseñadas para certificar tu conocimiento profundo sobre la metodología DMAIC, sus fórmulas y herramientas estadísticas.
+      </p>
+      
+      <div className="grid grid-cols-2 gap-4 text-left pt-4">
+        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <p className="font-bold text-slate-800 flex items-center text-lg"><span className="w-3 h-3 bg-green-500 rounded-full mr-3 shadow-sm"></span> 5 Fáciles</p>
+          <p className="text-sm text-slate-500 mt-1">Fundamentos y terminología base.</p>
+        </div>
+        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <p className="font-bold text-slate-800 flex items-center text-lg"><span className="w-3 h-3 bg-blue-500 rounded-full mr-3 shadow-sm"></span> 5 Medias</p>
+          <p className="text-sm text-slate-500 mt-1">Uso de herramientas Lean y control de flujo.</p>
+        </div>
+        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <p className="font-bold text-slate-800 flex items-center text-lg"><span className="w-3 h-3 bg-orange-500 rounded-full mr-3 shadow-sm"></span> 5 Difíciles</p>
+          <p className="text-sm text-slate-500 mt-1">Estadística aplicada, Gráficos de Control y Análisis.</p>
+        </div>
+        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <p className="font-bold text-slate-800 flex items-center text-lg"><span className="w-3 h-3 bg-purple-500 rounded-full mr-3 shadow-sm"></span> 5 Legendarias</p>
+          <p className="text-sm text-slate-500 mt-1">Casos trampa, DOE y teoría profunda de SPC.</p>
+        </div>
+      </div>
+
+      <button 
+        onClick={handleStartQuiz}
+        className="mt-10 px-12 py-4 bg-indigo-600 text-white text-xl font-bold rounded-full hover:bg-indigo-700 transition-all hover:scale-105 shadow-xl flex items-center justify-center mx-auto space-x-3"
+      >
+        <PlayCircle className="w-7 h-7" />
+        <span>Iniciar Prueba</span>
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-100 font-sans text-slate-900">
+      
+      {/* Header Navigation */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center space-x-8 h-16">
+            <button
+              onClick={() => setActiveTab('guide')}
+              className={`flex items-center space-x-2 px-6 border-b-4 transition-colors ${
+                activeTab === 'guide' 
+                  ? 'border-indigo-600 text-indigo-700 font-bold bg-indigo-50/50' 
+                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+              }`}
+            >
+              <BookOpen className="w-5 h-5" />
+              <span className="text-lg">Guía de Estudio (Extensa)</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('quiz')}
+              className={`flex items-center space-x-2 px-6 border-b-4 transition-colors ${
+                activeTab === 'quiz' 
+                  ? 'border-indigo-600 text-indigo-700 font-bold bg-indigo-50/50' 
+                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+              }`}
+            >
+              <FileQuestion className="w-5 h-5" />
+              <span className="text-lg">Cuestionario</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Area */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {activeTab === 'guide' && renderGuide()}
+        
+        {activeTab === 'quiz' && (
+          <div className="pt-4">
+            {quizStatus === 'start' && renderQuizStart()}
+            {quizStatus === 'playing' && renderQuizPlaying()}
+            {quizStatus === 'results' && renderQuizResults()}
+          </div>
+        )}
+      </main>
+
+      {/* Basic Tailwind custom animations (embedded via inline styles since we can't edit tailwind config) */}
+      <style>{`
+        .animate-fade-in {
+          animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(15px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom formatting inside the guide */
+        .list-circle { list-style-type: circle; }
+      `}</style>
+    </div>
+  );
+};
+
+export default App;
